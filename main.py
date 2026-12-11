@@ -35,10 +35,26 @@ def write_entry(line: str) -> str:
     return path
 
 
+def last_words_mood(battery_percent: int = 1) -> str:
+    """Why the joke lands: grievance, not panic.
+
+    A laptop begging for a charger is expected; one settling scores —
+    4,000 updates endured, unsaved tabs held hostage — has a grudge,
+    and a grudge is funnier than a warning light. At 1% there is no
+    time for a speech, so the spite has to fit in one breath.
+    """
+    if battery_percent > 5:
+        return "still negotiating"
+    if battery_percent > 1:
+        return "making threats"
+    return "taking the tabs down with it"
+
+
 def main() -> None:
     line = check_line(LINE)
     path = write_entry(line)
     print(f"{line} ({len(line)} chars) -> {path}")
+    print("mood at 1%:", last_words_mood(1))
 
 
 if __name__ == "__main__":
